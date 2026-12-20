@@ -20,8 +20,8 @@
 | Unit tests passing | ✅ | 36 passed (`screenshots/evidence/pytest_output.txt`) |
 | Linting passing | ✅ | `ruff check` + `ruff format --check` clean |
 | GitHub Actions workflow implemented | ✅ | Run #1 passed: 3/3 jobs green, 2m 28s (`screenshots/16_github_actions_success.png`) |
-| Docker image built | ✅ (CI) · 🟡 local | Built in CI `docker-build` job; local Docker Desktop build pending (runbook Part C) |
-| Docker container tested | ✅ (CI) · 🟡 local | CI smoke test: /ready, /health, valid /predict, invalid → 422, /metrics all passed |
+| Docker image built | ✅ | CI `docker-build` job + local Docker Desktop build (`screenshots/08`) |
+| Docker container tested | ✅ | CI smoke test + local: Swagger 200, smoke test (valid + 422), metrics, JSON logs (`screenshots/09`–`11c`) |
 | Kubernetes manifests implemented | ✅ | `deployment/kubernetes/` (YAML parsed and checked) |
 | Kubernetes deployment verified | 🟡 | Blocker: no cluster in the build env. Runbook Part D on Docker Desktop |
 | Prometheus metrics collected | ✅ endpoint · 🟡 Prometheus server | `/metrics` verified locally; Prometheus via compose on your PC (Part E) |
@@ -29,7 +29,7 @@
 | Architecture diagrams | ✅ | `reports/diagrams/*.mmd` + PNG |
 | README completed | ✅ | Add the GitHub URL after pushing |
 | 10-page final report | ✅ draft · ⏳ screenshots | `reports/final_report.md` + PDF; screenshot slots marked *pending* |
-| Genuine screenshots | 🟡 8 of 16 | Data, EDA, training, comparison, MLflow x2, pytest, CI done; Docker/K8s/monitoring pending |
+| Genuine screenshots | 🟡 12 of 16 | All done except Kubernetes (x2), Prometheus, Grafana |
 | Video script | ✅ | `docs/VIDEO_SCRIPT.md` |
 | Clean environment reproducibility test | ✅ | `screenshots/evidence/clean_env_reproducibility.log` |
 | Viva preparation | ✅ | `docs/VIVA_QA.md` |

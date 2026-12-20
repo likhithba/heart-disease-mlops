@@ -13,10 +13,10 @@ Screenshots must come from real runs on your machine (see `docs/WINDOWS_RUNBOOK.
 | 6 | MLflow model artifacts | `06_mlflow_model_artifacts.png` | ✅ captured |
 | 7 | Pytest results | `07_pytest_results.png` | ✅ captured (36 passed, ruff clean) |
 | 8 | GitHub Actions successful workflow | `16_github_actions_success.png`, `16b_github_actions_runs.png` | ✅ captured (run #1, 3/3 green) |
-| 9 | Docker image build | `08_docker_build.png` | ⏳ pending, needs Docker Desktop |
-| 10 | Docker container running (healthy) | `09_docker_container_running.png` | ⏳ pending |
-| 11 | FastAPI Swagger UI | `10_fastapi_swagger.png` | ⏳ pending |
-| 12 | Successful prediction request | `11_successful_prediction.png` | ⏳ pending (log of local uvicorn run: `evidence/local_api_demo.txt`) |
+| 9 | Docker image build | `08_docker_build.png` | ✅ captured |
+| 10 | Docker container running | `09_docker_container_running.png`, `09b_api_root.png` | ✅ captured |
+| 11 | FastAPI Swagger UI | `10_fastapi_swagger.png`, `10b_swagger_curl.png`, `10c_swagger_response.png` | ✅ captured |
+| 12 | Successful prediction request | `11_successful_prediction.png`, `11b_invalid_input_and_metrics.png`, `11c_container_logs.png` | ✅ captured |
 | 13 | Kubernetes deployment | `12_kubernetes_deployment.png` | ⏳ pending |
 | 14 | Kubernetes service | `13_kubernetes_service.png` | ⏳ pending |
 | 15 | Prometheus metrics | `14_prometheus_metrics.png` | ⏳ pending |

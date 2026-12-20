@@ -132,7 +132,14 @@ The first run on GitHub (run #1, commit `fdb3a97`) passed all three jobs in 2 mi
 
 The `Dockerfile` uses a two-stage build on `python:3.11-slim`. The builder creates a virtualenv with only `requirements-serve.txt`, and the runtime stage copies it in with `src/` and the model artifact. The container runs as non-root UID 10001, exposes port 8000, defines a `HEALTHCHECK` that calls `/ready`, and starts a single uvicorn worker. Prometheus counters are per process, so scaling happens through replicas. `.dockerignore` keeps data, notebooks, tests, MLflow stores and secrets out of the build context. `docker-compose.yml` runs the API together with Prometheus and Grafana. The image build and container behaviour are verified automatically by the CI `docker-build` job, which passed in run #1 (readiness, health, a valid prediction, HTTP 422 on invalid input, and metrics). The service itself was verified end to end with uvicorn: `/health` returned `{"status":"ok","model_loaded":true,...}`, a valid request returned `prediction 1, probability 0.9977`, and an invalid one returned HTTP 422 with field-level messages.
 
-> **[Screenshots pending: local `docker build`, `docker ps` showing (healthy), Swagger UI, prediction request (`screenshots/08`–`11`)]**
+The image was also built and run locally on Docker Desktop (Windows). The smoke test returned a valid prediction and an HTTP 422 for out-of-domain input, and the container log shows Docker's own `HEALTHCHECK` calling `/ready` (screenshots `08`–`11c`):
+
+<div class="figrow">
+
+![Local container: health and valid prediction](../screenshots/11_successful_prediction.png){width=45%}
+![Swagger UI: HTTP 200 response from POST /predict](../screenshots/10c_swagger_response.png){width=53%}
+
+</div>
 
 ## 11. Kubernetes deployment
 
@@ -142,7 +149,9 @@ Manifests in `deployment/kubernetes/`: `config.yaml` (namespace `heart-disease` 
 
 ## 12. Monitoring and logging
 
-Every request is logged as one JSON line with timestamp, request id, method, endpoint template, status code, duration and prediction success. Request bodies are never logged, so no patient values reach the logs, and unhandled errors return a generic 500. `/metrics` exposes `api_requests_total{method,endpoint,status_code}`, the `api_request_duration_seconds` histogram, `api_requests_in_progress`, `model_predictions_total{outcome}`, `model_predicted_class_total`, the `model_prediction_probability` histogram, `model_loaded` and `model_info`. Prometheus scrapes both the compose service and the Kubernetes NodePort every 5 s. A provisioned Grafana dashboard shows request volume, responses by status, p50/p95/p99 latency, error rate, prediction outcomes, predicted-class mix and mean predicted probability. Metric collection was verified locally: after three requests the counters showed exactly two 200s and one 422 on `/predict`. **Drift:** the class mix and probability distribution are cheap model-level signals, since a sustained departure from the 45.9% training positive rate warrants investigation. Full input-drift detection (PSI/KS per feature) and performance monitoring with delayed labels are future work.
+Every request is logged as one JSON line with timestamp, request id, method, endpoint template, status code, duration and prediction success. Request bodies are never logged, so no patient values reach the logs, and unhandled errors return a generic 500. `/metrics` exposes `api_requests_total{method,endpoint,status_code}`, the `api_request_duration_seconds` histogram, `api_requests_in_progress`, `model_predictions_total{outcome}`, `model_predicted_class_total`, the `model_prediction_probability` histogram, `model_loaded` and `model_info`. Prometheus scrapes both the compose service and the Kubernetes NodePort every 5 s. A provisioned Grafana dashboard shows request volume, responses by status, p50/p95/p99 latency, error rate, prediction outcomes, predicted-class mix and mean predicted probability. Metric collection was verified in the running container: the counters matched the smoke test exactly (two 200s and one 422 on `/predict`; `model_predictions_total` success 2, failure 1). Non-API routes such as `/docs` and `/favicon.ico` share the label `unmatched`, which keeps label cardinality bounded.
+
+![Container logs: one JSON line per request, no patient values](../screenshots/11c_container_logs.png){width=92%} **Drift:** the class mix and probability distribution are cheap model-level signals, since a sustained departure from the 45.9% training positive rate warrants investigation. Full input-drift detection (PSI/KS per feature) and performance monitoring with delayed labels are future work.
 
 > **[Screenshots pending: Prometheus targets/graph and Grafana dashboard (`screenshots/14`, `15`)]**
 
@@ -158,7 +167,7 @@ The system meets the functional goals. Data acquisition is reproducible and chec
 
 ## 15. Limitations
 
-This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Kubernetes and Grafana verification, and the local Docker Desktop run, depend on the student's local environment; screenshots are pending where marked.
+This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Kubernetes and Grafana verification depend on the student's local environment; screenshots are pending where marked.
 
 ## 16. Conclusion
 

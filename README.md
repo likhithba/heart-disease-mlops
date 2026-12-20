@@ -226,7 +226,7 @@ docker ps                                  # STATUS should show (healthy) after 
 curl http://localhost:8000/health
 ```
 
-The image uses a multi-stage build on `python:3.11-slim`, installs only `requirements-serve.txt`, runs as non-root UID 10001, ships the trained model, and has a `HEALTHCHECK` on `/ready`. It runs one uvicorn worker per container, because the Prometheus counters live in process memory; scale out with replicas instead. Status: **image build, container start, readiness, a valid prediction, 422 handling and `/metrics` were verified by the CI `docker-build` job** (run #1). A local run on Docker Desktop is still pending.
+The image uses a multi-stage build on `python:3.11-slim`, installs only `requirements-serve.txt`, runs as non-root UID 10001, ships the trained model, and has a `HEALTHCHECK` on `/ready`. It runs one uvicorn worker per container, because the Prometheus counters live in process memory; scale out with replicas instead. Status: ✅ **verified twice**: by the CI `docker-build` job (run #1) and locally on Docker Desktop (Windows). Evidence: build, running container, Swagger 200 response, smoke test (valid prediction + HTTP 422), metrics and JSON logs in `screenshots/08`–`11c`.
 
 ---
 
