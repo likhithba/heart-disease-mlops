@@ -243,7 +243,7 @@ kubectl -n heart-disease get deploy,pods,svc -o wide
 curl http://localhost:30080/health          # Minikube: minikube service heart-disease-api -n heart-disease --url
 ```
 
-The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a NodePort Service on 30080. Status: **pending verification on your machine.**
+The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a NodePort Service on 30080. Status: ✅ **verified on Docker Desktop Kubernetes** (kubeadm, v1.36.1, single node): rollout complete, 2/2 replicas Running, probes and limits as specified, smoke test via `localhost:30080` (valid prediction + HTTP 422). Evidence: `screenshots/12`–`13a`.
 
 ---
 
@@ -260,7 +260,7 @@ python scripts/load_traffic.py --n 300     # synthetic traffic, ~10% invalid
 * Metrics: `api_requests_total`, `api_request_duration_seconds`, `api_requests_in_progress`, `model_predictions_total{outcome}`, `model_predicted_class_total`, `model_prediction_probability`, `model_loaded`, `model_info`.
 * **Drift:** the predicted-class mix and probability distribution are lightweight model-level signals; a sustained shift away from the training positive rate (45.9%) is worth investigating. Full input-drift detection would compare live feature distributions with the training data (PSI/KS tests, or Evidently), which is out of scope here.
 
-Status: `/metrics` collection is **verified locally** (see `screenshots/evidence/local_api_demo.txt`). The Prometheus/Grafana stack is **pending verification on your machine**.
+Status: ✅ **verified locally** with Docker Compose. Prometheus collected the API metrics (`sum by (status_code) (rate(api_requests_total[1m]))` returned about 6.8 req/s of 200s and 0.5 req/s of 422s under synthetic load), and the Grafana dashboard showed model loaded = 1, 766 requests, p95 latency of about 96 ms and a 7.5% error rate. That error rate is the intentional ~10% invalid `/predict` traffic. Evidence: `screenshots/14`–`15b`.
 
 ---
 

@@ -48,7 +48,7 @@ The executed notebook `notebooks/01_exploratory_data_analysis.ipynb` covers shap
 
 </div>
 
-![Categorical features by diagnosis class](figures/eda_categorical_vs_target.png){width=92%}
+![Categorical features by diagnosis class](figures/eda_categorical_vs_target.png){width=82%}
 
 ## 4. Data preprocessing and feature engineering
 
@@ -112,7 +112,7 @@ The selected *fitted Pipeline* (preprocessing + classifier) is saved with joblib
 
 **Tests.** 36 pytest tests run on synthetic, schema-conformant fixtures (no network). They cover raw parsing and `?` handling, schema validation, target binarisation, duplicate removal, imputation, scaling, one-hot output, the leakage guard, unseen categories, training determinism, metric computation, both selection rules, model save/load, prediction structure, and the API: valid requests, out-of-domain values, missing and unknown fields, non-JSON bodies, metrics, and the model-missing case (503 without a stack trace). Ruff enforces PEP 8, import order, bug-prone patterns and formatting. Local result on the student's machine: 36 passed, ruff clean.
 
-![pytest and ruff on the student's machine](../screenshots/07_pytest_results.png){width=78%}
+![pytest and ruff on the student's machine](../screenshots/07_pytest_results.png){width=58%}
 
 **Workflow** (`.github/workflows/mlops-ci.yml`, triggered on push/PR to main and manually):
 
@@ -126,7 +126,7 @@ A lint violation, failing test, failed quality gate or failed container check fa
 
 The first run on GitHub (run #1, commit `fdb3a97`) passed all three jobs in 2 min 28 s and uploaded 3 artifacts:
 
-![GitHub Actions run #1: all jobs successful](../screenshots/16_github_actions_success.png){width=88%}
+![GitHub Actions run #1: all jobs successful](../screenshots/16_github_actions_success.png){width=62%}
 
 ## 10. Docker containerisation
 
@@ -145,15 +145,28 @@ The image was also built and run locally on Docker Desktop (Windows). The smoke 
 
 Manifests in `deployment/kubernetes/`: `config.yaml` (namespace `heart-disease` + ConfigMap with `LOG_LEVEL`, `MODEL_PATH`), `deployment.yaml` and `service.yaml`. The Deployment runs **2 replicas** with a zero-downtime RollingUpdate (maxUnavailable 0, maxSurge 1), resource requests of 100m CPU / 256 Mi and limits of 500m / 512 Mi. It has a **startup probe** and **readiness probe** on `/ready` (so traffic arrives only once the model is loaded) and a **liveness probe** on `/health`, plus a hardened security context (non-root, read-only root filesystem, all capabilities dropped, RuntimeDefault seccomp). The **NodePort Service** exposes port 30080, which is reachable at `localhost:30080` on Docker Desktop Kubernetes (`minikube service … --url` on Minikube). Deploy with `kubectl apply -f deployment/kubernetes/`, then verify with `kubectl -n heart-disease rollout status deployment/heart-disease-api`, `get deploy,pods,svc` and a prediction against port 30080.
 
-> **[Screenshots pending: `kubectl get deploy,pods,svc` and a prediction via NodePort (`screenshots/12`, `13`)]**
+**Verified deployment** on Docker Desktop Kubernetes (kubeadm, v1.36.1, one node). The rollout completed with 2/2 replicas Running. `kubectl describe` confirms the replicas, the RollingUpdate strategy (0 max unavailable, 1 max surge), the limits and requests, and all three probes. A smoke test through the NodePort (`localhost:30080`) returned a prediction and an HTTP 422 for invalid input, served by the cluster. Pod logs show the kubelet's readiness and liveness probes hitting `/ready` and `/health` (screenshots `12`–`13a`).
+
+![kubectl get deploy,pods,svc: 2/2 replicas running, NodePort 30080](../screenshots/12_kubernetes_deployment.png){width=78%}
+
+<div class="figrow">
+
+![kubectl describe: replicas, strategy, limits, probes](../screenshots/12b_kubernetes_describe.png){width=49%}
+![Smoke test against the Kubernetes NodePort](../screenshots/13_kubernetes_service.png){width=49%}
+
+</div>
 
 ## 12. Monitoring and logging
 
 Every request is logged as one JSON line with timestamp, request id, method, endpoint template, status code, duration and prediction success. Request bodies are never logged, so no patient values reach the logs, and unhandled errors return a generic 500. `/metrics` exposes `api_requests_total{method,endpoint,status_code}`, the `api_request_duration_seconds` histogram, `api_requests_in_progress`, `model_predictions_total{outcome}`, `model_predicted_class_total`, the `model_prediction_probability` histogram, `model_loaded` and `model_info`. Prometheus scrapes both the compose service and the Kubernetes NodePort every 5 s. A provisioned Grafana dashboard shows request volume, responses by status, p50/p95/p99 latency, error rate, prediction outcomes, predicted-class mix and mean predicted probability. Metric collection was verified in the running container: the counters matched the smoke test exactly (two 200s and one 422 on `/predict`; `model_predictions_total` success 2, failure 1). Non-API routes such as `/docs` and `/favicon.ico` share the label `unmatched`, which keeps label cardinality bounded.
 
-![Container logs: one JSON line per request, no patient values](../screenshots/11c_container_logs.png){width=92%} **Drift:** the class mix and probability distribution are cheap model-level signals, since a sustained departure from the 45.9% training positive rate warrants investigation. Full input-drift detection (PSI/KS per feature) and performance monitoring with delayed labels are future work.
+![Container logs: one JSON line per request, no patient values](../screenshots/11c_container_logs.png){width=72%} **Drift:** the class mix and probability distribution are cheap model-level signals, since a sustained departure from the 45.9% training positive rate warrants investigation. Full input-drift detection (PSI/KS per feature) and performance monitoring with delayed labels are future work.
 
-> **[Screenshots pending: Prometheus targets/graph and Grafana dashboard (`screenshots/14`, `15`)]**
+**Verified locally** with Docker Compose. `scripts/load_traffic.py` sent 2 × 300 synthetic requests (about 10% deliberately invalid: 271 × 200, 29 × 422 per batch). Prometheus returned roughly 6.8 req/s of HTTP 200 and 0.5 req/s of HTTP 422 for `sum by (status_code)(rate(api_requests_total[1m]))`. The Grafana dashboard showed the model loaded, 766 requests in range, p95 latency of about 96 ms, and a 7.5% error rate, which correctly reflects the injected invalid requests.
+
+![Grafana dashboard: volume, status codes, latency, error rate](../screenshots/15_grafana_dashboard.png){width=80%}
+
+![Prometheus query: request rate by status code](../screenshots/14_prometheus_metrics.png){width=52%}
 
 ## 13. System architecture
 
@@ -167,7 +180,7 @@ The system meets the functional goals. Data acquisition is reproducible and chec
 
 ## 15. Limitations
 
-This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Kubernetes and Grafana verification depend on the student's local environment; screenshots are pending where marked.
+This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Deployment and monitoring were verified on a single-node local Kubernetes cluster and a local Docker Compose stack, not on multi-node or cloud infrastructure, and the monitoring load was synthetic.
 
 ## 16. Conclusion
 

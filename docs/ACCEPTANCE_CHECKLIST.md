@@ -23,13 +23,13 @@
 | Docker image built | ✅ | CI `docker-build` job + local Docker Desktop build (`screenshots/08`) |
 | Docker container tested | ✅ | CI smoke test + local: Swagger 200, smoke test (valid + 422), metrics, JSON logs (`screenshots/09`–`11c`) |
 | Kubernetes manifests implemented | ✅ | `deployment/kubernetes/` (YAML parsed and checked) |
-| Kubernetes deployment verified | 🟡 | Blocker: no cluster in the build env. Runbook Part D on Docker Desktop |
-| Prometheus metrics collected | ✅ endpoint · 🟡 Prometheus server | `/metrics` verified locally; Prometheus via compose on your PC (Part E) |
-| Grafana dashboard verified | 🟡 | Provisioned dashboard JSON; verify in Part E |
+| Kubernetes deployment verified | ✅ | Docker Desktop K8s (kubeadm v1.36.1): 2/2 Running, describe, NodePort smoke test (`screenshots/12`–`13a`) |
+| Prometheus metrics collected | ✅ | Compose stack: PromQL rate by status code under load (`screenshots/14`) |
+| Grafana dashboard verified | ✅ | Provisioned dashboard with live data (`screenshots/15`) |
 | Architecture diagrams | ✅ | `reports/diagrams/*.mmd` + PNG |
 | README completed | ✅ | Add the GitHub URL after pushing |
-| 10-page final report | ✅ draft · ⏳ screenshots | `reports/final_report.md` + PDF; screenshot slots marked *pending* |
-| Genuine screenshots | 🟡 12 of 16 | All done except Kubernetes (x2), Prometheus, Grafana |
+| 10-page final report | ✅ | `reports/final_report.md` + `final_report.pdf`, all evidence embedded |
+| Genuine screenshots | ✅ 16 of 16 | All required evidence captured (optional: K8s self-healing, Prometheus targets page) |
 | Video script | ✅ | `docs/VIDEO_SCRIPT.md` |
 | Clean environment reproducibility test | ✅ | `screenshots/evidence/clean_env_reproducibility.log` |
 | Viva preparation | ✅ | `docs/VIVA_QA.md` |
