@@ -1,5 +1,9 @@
-# NodePort service: reachable at http://localhost:30080 on Docker Desktop
-# Kubernetes, or via `minikube service heart-disease-api -n heart-disease --url`.
+# LoadBalancer service (assignment: "Expose via Load Balancer or Ingress").
+# - Docker Desktop Kubernetes assigns EXTERNAL-IP "localhost":  http://localhost:8080
+# - Minikube: run `minikube tunnel` in a separate terminal, then use the EXTERNAL-IP.
+# - Cloud (GKE/EKS/AKS): the provider provisions a real external load balancer.
+# A LoadBalancer service also allocates a NodePort; it is pinned to 30080 so the
+# Prometheus "heart-api-k8s" job can keep scraping host.docker.internal:30080.
 apiVersion: v1
 kind: Service
 metadata:
@@ -8,11 +12,11 @@ metadata:
   labels:
     app.kubernetes.io/name: heart-disease-api
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app.kubernetes.io/name: heart-disease-api
   ports:
     - name: http
-      port: 80
+      port: 8080
       targetPort: http
       nodePort: 30080

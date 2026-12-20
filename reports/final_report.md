@@ -143,7 +143,7 @@ The image was also built and run locally on Docker Desktop (Windows). The smoke 
 
 ## 11. Kubernetes deployment
 
-Manifests in `deployment/kubernetes/`: `config.yaml` (namespace `heart-disease` + ConfigMap with `LOG_LEVEL`, `MODEL_PATH`), `deployment.yaml` and `service.yaml`. The Deployment runs **2 replicas** with a zero-downtime RollingUpdate (maxUnavailable 0, maxSurge 1), resource requests of 100m CPU / 256 Mi and limits of 500m / 512 Mi. It has a **startup probe** and **readiness probe** on `/ready` (so traffic arrives only once the model is loaded) and a **liveness probe** on `/health`, plus a hardened security context (non-root, read-only root filesystem, all capabilities dropped, RuntimeDefault seccomp). The **NodePort Service** exposes port 30080, which is reachable at `localhost:30080` on Docker Desktop Kubernetes (`minikube service … --url` on Minikube). Deploy with `kubectl apply -f deployment/kubernetes/`, then verify with `kubectl -n heart-disease rollout status deployment/heart-disease-api`, `get deploy,pods,svc` and a prediction against port 30080.
+Manifests in `deployment/kubernetes/`: `config.yaml` (namespace `heart-disease` + ConfigMap with `LOG_LEVEL`, `MODEL_PATH`), `deployment.yaml` and `service.yaml`. The Deployment runs **2 replicas** with a zero-downtime RollingUpdate (maxUnavailable 0, maxSurge 1), resource requests of 100m CPU / 256 Mi and limits of 500m / 512 Mi. It has a **startup probe** and **readiness probe** on `/ready` (so traffic arrives only once the model is loaded) and a **liveness probe** on `/health`, plus a hardened security context (non-root, read-only root filesystem, all capabilities dropped, RuntimeDefault seccomp). The **Service is `type: LoadBalancer`** on port 8080, as the assignment requires. Docker Desktop emulates the load balancer and reports `EXTERNAL-IP: localhost`, so the API is at `http://localhost:8080`. On Minikube, `minikube tunnel` plays the same role, and a cloud cluster would provision a real external load balancer. The NodePort that Kubernetes allocates underneath is pinned to 30080 so Prometheus can scrape the cluster. Deploy with `kubectl apply -f deployment/kubernetes/`, then verify with `rollout status`, `get deploy,pods,svc` and a prediction through the load balancer.
 
 **Verified deployment** on Docker Desktop Kubernetes (kubeadm, v1.36.1, one node). The rollout completed with 2/2 replicas Running. `kubectl describe` confirms the replicas, the RollingUpdate strategy (0 max unavailable, 1 max surge), the limits and requests, and all three probes. A smoke test through the NodePort (`localhost:30080`) returned a prediction and an HTTP 422 for invalid input, served by the cluster. Pod logs show the kubelet's readiness and liveness probes hitting `/ready` and `/health` (screenshots `12`–`13a`).
 
@@ -197,4 +197,18 @@ The project shows a complete, reproducible ML lifecycle for heart-disease risk c
 7. Kubernetes documentation: Configure liveness, readiness and startup probes. https://kubernetes.io/docs/
 8. Prometheus documentation. https://prometheus.io/docs/ · Grafana documentation. https://grafana.com/docs/
 
-**Setup instructions:** see `README.md` (quick start) and `docs/WINDOWS_RUNBOOK.md` (step by step).
+## Appendix: setup and access instructions
+
+Prerequisites: Python 3.11, Git, Docker Desktop with Kubernetes enabled. Full step-by-step guide: `docs/WINDOWS_RUNBOOK.md`.
+
+```
+git clone https://github.com/likhithba/name-it-heart-disease-mlops.git && cd name-it-heart-disease-mlops
+py -3.11 -m venv .venv ; .venv\Scripts\Activate.ps1 ; pip install -r requirements.txt
+python -m src.data.download_data ; python -m src.data.preprocessing   # data (UCI, checksummed)
+python -m src.models.train ; mlflow ui --backend-store-uri sqlite:///mlflow.db   # train + MLflow UI :5000
+pytest -v ; ruff check src tests                                       # tests and lint
+docker build -t heart-disease-api:1.0.0 . ; docker run -d -p 8000:8000 heart-disease-api:1.0.0   # API :8000/docs
+kubectl apply -f deployment/kubernetes/ ; kubectl -n heart-disease get deploy,pods,svc   # API :8080 (LoadBalancer)
+copy .env.example .env ; docker compose up -d ; python scripts/load_traffic.py   # Prometheus :9090, Grafana :3000
+```
+**Access (local testing):** `POST http://localhost:8080/predict` (Kubernetes) or `:8000` (Docker), with the 13-field JSON body shown in Swagger at `/docs`.

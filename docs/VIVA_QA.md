@@ -91,10 +91,10 @@ To keep CI fast and deterministic. CI checks that the pipeline works and meets a
 A multi-stage build on `python:3.11-slim`; only runtime dependencies; non-root UID 10001; the model baked in; `HEALTHCHECK` on `/ready`; one worker per container because Prometheus counters are per process (scale with replicas).
 
 **Q28. Explain your Kubernetes manifests.**
-Namespace + ConfigMap (`LOG_LEVEL`, `MODEL_PATH`). Deployment: 2 replicas, RollingUpdate with maxUnavailable 0, requests 100m/256Mi, limits 500m/512Mi, startup and readiness probes on `/ready`, liveness on `/health`, non-root, read-only root filesystem, all capabilities dropped. A NodePort Service on 30080.
+Namespace + ConfigMap (`LOG_LEVEL`, `MODEL_PATH`). Deployment: 2 replicas, RollingUpdate with maxUnavailable 0, requests 100m/256Mi, limits 500m/512Mi, startup and readiness probes on `/ready`, liveness on `/health`, non-root, read-only root filesystem, all capabilities dropped. A LoadBalancer Service on port 8080 (its NodePort pinned to 30080 for Prometheus).
 
-**Q29. Why a NodePort and not a LoadBalancer?**
-On local Docker Desktop or Minikube there's no cloud load balancer. A NodePort exposes the service on the host (`localhost:30080` with Docker Desktop). In the cloud I'd use a LoadBalancer or an Ingress.
+**Q29. How is the service exposed, and how does a LoadBalancer work locally?**
+The assignment asks for a Load Balancer or Ingress, so the Service is `type: LoadBalancer` on port 8080. On a cloud cluster (GKE/EKS/AKS) that provisions a real external load balancer. Docker Desktop emulates it by binding the port on the host and reporting `EXTERNAL-IP: localhost`; Minikube needs `minikube tunnel`. Every LoadBalancer Service also gets a NodePort underneath. I pinned it to 30080 so Prometheus can scrape the cluster from outside. An Ingress would add host/path routing and TLS, which one service doesn't need.
 
 **Q30. What do you monitor, and how would you detect drift?**
 Request volume, status codes, p50/p95/p99 latency, error rate, prediction success/failure, predicted-class mix, mean predicted probability, and model-loaded state. The class mix and probability distribution are cheap drift signals: a sustained move away from the ~46% training positive rate is a warning. Proper input drift detection would compare live feature distributions with the training data (PSI, KS test, or a tool like Evidently) and track accuracy once true labels arrive.

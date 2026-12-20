@@ -25,7 +25,7 @@ flowchart LR
     I -.-> M
     subgraph OPS["Deployment and monitoring"]
         direction TB
-        I --> N["Kubernetes<br/>Deployment (2 replicas, probes, limits)<br/>+ NodePort Service :30080"]
+        I --> N["Kubernetes<br/>Deployment (2 replicas, probes, limits)<br/>+ LoadBalancer Service :8080"]
         N --> O["Prometheus<br/>scrapes /metrics every 5 s"]
         O --> P["Grafana dashboard<br/>volume, status, latency,<br/>error rate, prediction mix"]
     end

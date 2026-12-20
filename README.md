@@ -240,10 +240,11 @@ docker build -t heart-disease-api:1.0.0 .
 kubectl apply -f deployment/kubernetes/
 kubectl -n heart-disease rollout status deployment/heart-disease-api
 kubectl -n heart-disease get deploy,pods,svc -o wide
-curl http://localhost:30080/health          # Minikube: minikube service heart-disease-api -n heart-disease --url
+curl http://localhost:8080/health           # LoadBalancer (Docker Desktop maps EXTERNAL-IP to localhost)
+# Minikube: run `minikube tunnel` in another terminal and use the EXTERNAL-IP shown by `kubectl get svc`
 ```
 
-The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a NodePort Service on 30080. Status: ✅ **verified on Docker Desktop Kubernetes** (kubeadm, v1.36.1, single node): rollout complete, 2/2 replicas Running, probes and limits as specified, smoke test via `localhost:30080` (valid prediction + HTTP 422). Evidence: `screenshots/12`–`13a`.
+The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a **LoadBalancer** Service on port 8080 (Docker Desktop assigns `EXTERNAL-IP: localhost`; the allocated NodePort is pinned to 30080 for Prometheus). Status: ✅ **verified on Docker Desktop Kubernetes** (kubeadm, v1.36.1, single node): rollout complete, 2/2 replicas Running, probes and limits as specified, smoke test via `localhost:30080` (valid prediction + HTTP 422). Evidence: `screenshots/12`–`13a`.
 
 ---
 

@@ -107,14 +107,14 @@ kubectl -n heart-disease rollout status deployment/heart-disease-api --timeout=1
 kubectl -n heart-disease get deploy,pods,svc -o wide    # 📸 12_kubernetes_deployment.png
 kubectl -n heart-disease describe deployment heart-disease-api   # probes, limits, replicas
 kubectl -n heart-disease get svc heart-disease-api      # 📸 13_kubernetes_service.png
-.\scripts\smoke_test.ps1 -BaseUrl http://localhost:30080
+.\scripts\smoke_test.ps1 -BaseUrl http://localhost:8080
 kubectl -n heart-disease logs -l app.kubernetes.io/name=heart-disease-api --tail 5
 ```
 Both pods should be `1/1 Running`. If the pods show `ErrImageNeverPull` or `ImagePullBackOff`, the image isn't in the local store: re-run `docker build -t heart-disease-api:1.0.0 .` and then `kubectl -n heart-disease rollout restart deployment/heart-disease-api`.
 
 Optional self-healing demo: `kubectl -n heart-disease delete pod <one-pod-name>`, then `kubectl -n heart-disease get pods -w`. A replacement pod appears.
 
-**Using Minikube instead:** `minikube start --driver=docker` → `minikube image load heart-disease-api:1.0.0` → `kubectl apply -f deployment\kubernetes\` → `minikube service heart-disease-api -n heart-disease --url` (use the printed URL in place of `localhost:30080`).
+**Using Minikube instead:** `minikube start --driver=docker` → `minikube image load heart-disease-api:1.0.0` → `kubectl apply -f deployment\kubernetes\` → in a second terminal run `minikube tunnel`, then use the EXTERNAL-IP from `kubectl -n heart-disease get svc` with port 8080.
 
 Clean up later: `kubectl delete -f deployment\kubernetes\`
 
