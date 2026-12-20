@@ -11,7 +11,7 @@
 | Cross-validation | ✅ | 5-fold stratified CV, mean ± std logged |
 | Hyper-parameter tuning | ✅ | GridSearchCV: 76 candidates, nested MLflow runs |
 | Model comparison documented | ✅ | CSV, bar chart, ROC overlay, README, report |
-| MLflow tracking functional | ✅ | 83 runs + registered model v1 (regenerate locally with `python -m src.models.train`) |
+| MLflow tracking functional | ✅ | 83 runs + registered model v1, also reproduced on the student's PC (`screenshots/05`, `06`) |
 | Final model packaged | ✅ | `artifacts/model.joblib` (full Pipeline) + `model_metadata.json` |
 | Reusable preprocessing pipeline saved | ✅ | Inside the joblib Pipeline and the MLflow model |
 | requirements.txt validated | ✅ | Clean-venv install test passed (`screenshots/evidence/clean_env_reproducibility.log`) |
@@ -29,7 +29,7 @@
 | Architecture diagrams | ✅ | `reports/diagrams/*.mmd` + PNG |
 | README completed | ✅ | Add the GitHub URL after pushing |
 | 10-page final report | ✅ draft · ⏳ screenshots | `reports/final_report.md` + PDF; screenshot slots marked *pending* |
-| Genuine screenshots | ⏳ | `screenshots/README.md` |
+| Genuine screenshots | 🟡 8 of 16 | Data, EDA, training, comparison, MLflow x2, pytest, CI done; Docker/K8s/monitoring pending |
 | Video script | ✅ | `docs/VIDEO_SCRIPT.md` |
 | Clean environment reproducibility test | ✅ | `screenshots/evidence/clean_env_reproducibility.log` |
 | Viva preparation | ✅ | `docs/VIVA_QA.md` |

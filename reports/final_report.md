@@ -80,7 +80,7 @@ Three model families were compared (`src/models/train.py`): **Logistic Regressio
 | Random Forest | baseline | 0.887 (0.034) | 0.774 | 0.885 | 0.818 | 0.964 | 0.885 | 0.936 | 1 / 6 |
 | Random Forest | tuned | 0.902 (0.024) | 0.774 | 0.885 | 0.839 | 0.929 | 0.881 | 0.949 | 2 / 5 |
 | XGBoost | baseline | 0.863 (0.023) | 0.747 | 0.852 | 0.788 | 0.929 | 0.853 | 0.918 | 2 / 7 |
-| XGBoost | tuned | 0.895 (0.019) | 0.783 | 0.885 | 0.862 | 0.893 | 0.877 | 0.951 | 3 / 4 |
+| XGBoost | tuned | 0.896 (0.018) | 0.783 | 0.885 | 0.862 | 0.893 | 0.877 | 0.951 | 3 / 4 |
 
 Tuned hyper-parameters: LR `C=1, L2, class_weight=balanced`; RF `400 trees, max_depth=6, min_samples_leaf=3, max_features=sqrt`; XGB `100 trees, max_depth=2, learning_rate=0.03, subsample=0.8`.
 
@@ -91,14 +91,18 @@ Tuned hyper-parameters: LR `C=1, L2, class_weight=balanced`; RF `400 trees, max_
 
 </div>
 
-**Discussion.** Tuning helped the ensembles most (XGBoost CV AUC 0.863 → 0.895). The three tuned models are within 0.013 CV AUC, about one fold standard deviation, so no model is decisively better on ranking quality. Logistic regression was selected because it has the best CV AUC *and* clearly the best CV recall, and it's also the simplest and most interpretable. All three reach the same test accuracy (0.885) but make 1, 2 and 3 false negatives respectively, a concrete illustration of why accuracy alone is a poor selection criterion here. The selected model's confusion matrix (TN 27, FP 6, FN 1, TP 27) shows the trade-off we accepted: one missed patient in exchange for six false alarms among 33 healthy patients. Test scores sit above CV scores, which is consistent with the high variance of a 61-patient test set (one positive = 3.6 recall points). The CV estimate is the more trustworthy number.
+**Discussion.** Tuning helped the ensembles most (XGBoost CV AUC 0.863 → 0.896). The three tuned models are within 0.012 CV AUC, about one fold standard deviation, so no model is decisively better on ranking quality. Logistic regression was selected because it has the best CV AUC *and* clearly the best CV recall, and it's also the simplest and most interpretable. All three reach the same test accuracy (0.885) but make 1, 2 and 3 false negatives respectively, a concrete illustration of why accuracy alone is a poor selection criterion here. The selected model's confusion matrix (TN 27, FP 6, FN 1, TP 27) shows the trade-off we accepted: one missed patient in exchange for six false alarms among 33 healthy patients. Test scores sit above CV scores, which is consistent with the high variance of a 61-patient test set (one positive = 3.6 recall points). The CV estimate is the more trustworthy number.
 
 ## 7. MLflow experiment tracking
 
 `src/tracking/mlflow_tracking.py` configures a reproducible local store: a `sqlite:///mlflow.db` backend with a `./mlartifacts` artifact root, both overridable through environment variables. The experiment `heart-disease-classification` contains **83 runs**: 3 baseline runs, 3 tuning parent runs with **76 nested candidate runs**, and 1 final run. Runs record the model name, hyper-parameters, CV mean/std and test accuracy, precision, recall, F1 and ROC-AUC, plus confusion-matrix and ROC plots, feature importances and CV result tables. Each tuned and final run also stores an MLflow model (with signature and input example). The final pipeline is registered as `heart-disease-classifier` v1, and the joblib artifact and metadata are attached to the final run. MLflow 3 serialises scikit-learn models with skops, which rejects untrusted types. The project computes the exact set of types its own trained pipeline needs (tree and XGBoost internals) and whitelists only those, instead of falling back to pickle. UI: `mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000`.
 
-> **[Screenshot pending: MLflow experiment runs table (`screenshots/05_mlflow_experiments.png`)]**
-> **[Screenshot pending: MLflow final run artifacts and registered model (`screenshots/06_mlflow_model_artifacts.png`)]**
+<div class="figrow">
+
+![MLflow: 83 runs in heart-disease-classification](../screenshots/05_mlflow_experiments.png){width=50%}
+![MLflow: final run artifacts](../screenshots/06_mlflow_model_artifacts.png){width=48%}
+
+</div>
 
 ## 8. Model packaging and reproducibility
 
@@ -106,7 +110,9 @@ The selected *fitted Pipeline* (preprocessing + classifier) is saved with joblib
 
 ## 9. CI/CD pipeline and automated testing
 
-**Tests.** 36 pytest tests run on synthetic, schema-conformant fixtures (no network). They cover raw parsing and `?` handling, schema validation, target binarisation, duplicate removal, imputation, scaling, one-hot output, the leakage guard, unseen categories, training determinism, metric computation, both selection rules, model save/load, prediction structure, and the API: valid requests, out-of-domain values, missing and unknown fields, non-JSON bodies, metrics, and the model-missing case (503 without a stack trace). Ruff enforces PEP 8, import order, bug-prone patterns and formatting.
+**Tests.** 36 pytest tests run on synthetic, schema-conformant fixtures (no network). They cover raw parsing and `?` handling, schema validation, target binarisation, duplicate removal, imputation, scaling, one-hot output, the leakage guard, unseen categories, training determinism, metric computation, both selection rules, model save/load, prediction structure, and the API: valid requests, out-of-domain values, missing and unknown fields, non-JSON bodies, metrics, and the model-missing case (503 without a stack trace). Ruff enforces PEP 8, import order, bug-prone patterns and formatting. Local result on the student's machine: 36 passed, ruff clean.
+
+![pytest and ruff on the student's machine](../screenshots/07_pytest_results.png){width=78%}
 
 **Workflow** (`.github/workflows/mlops-ci.yml`, triggered on push/PR to main and manually):
 

@@ -1,7 +1,7 @@
 model,stage,cv_accuracy,cv_precision,cv_recall,cv_f1,cv_roc_auc,cv_roc_auc_std,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_false_negatives,test_false_positives,best_params,mlflow_run_id,selected
-logistic_regression,baseline,0.8429,0.8782,0.7743,0.8188,0.9079,0.0181,0.8689,0.8125,0.9286,0.8667,0.96,2,6,,68a60c501ab04037a7b592f5cccc9f5a,False
-logistic_regression,tuned,0.8552,0.8608,0.8281,0.8404,0.9078,0.0183,0.8852,0.8182,0.9643,0.8852,0.9589,1,6,"{""C"": 1.0, ""class_weight"": ""balanced"", ""l1_ratio"": 0.0}",c29b3e94f45f4c8a879128469027a62c,True
-random_forest,baseline,0.8139,0.8168,0.7739,0.7913,0.8871,0.0339,0.8852,0.8182,0.9643,0.8852,0.9356,1,6,,babbfb6dac0349159a60000bd46b9432,False
-random_forest,tuned,0.8263,0.8407,0.7735,0.8014,0.9016,0.0242,0.8852,0.8387,0.9286,0.8814,0.9491,2,5,"{""max_depth"": 6, ""max_features"": ""sqrt"", ""min_samples_leaf"": 3, ""n_estimators"": 400}",93edb2ea0c8841c8a4429bac505a67ae,False
-xgboost,baseline,0.7684,0.755,0.7474,0.748,0.863,0.0228,0.8525,0.7879,0.9286,0.8525,0.9177,2,7,,bc66c74d18bc421a8a727a47d3446c71,False
-xgboost,tuned,0.8344,0.8549,0.7826,0.811,0.8946,0.0193,0.8852,0.8621,0.8929,0.8772,0.9513,3,4,"{""learning_rate"": 0.03, ""max_depth"": 2, ""n_estimators"": 100, ""subsample"": 0.8}",2de00fa6261a4abd90b80c4e3321aabc,False
+logistic_regression,baseline,0.8429,0.8782,0.7743,0.8188,0.9079,0.0181,0.8689,0.8125,0.9286,0.8667,0.96,2,6,,c2b9b89acf2b44aaa6a85d9f8fe98687,False
+logistic_regression,tuned,0.8552,0.8608,0.8281,0.8404,0.9078,0.0183,0.8852,0.8182,0.9643,0.8852,0.9589,1,6,"{""C"": 1.0, ""class_weight"": ""balanced"", ""l1_ratio"": 0.0}",4c645c448c754bad9444cd7676b6646a,True
+random_forest,baseline,0.8139,0.8168,0.7739,0.7913,0.8871,0.0339,0.8852,0.8182,0.9643,0.8852,0.9356,1,6,,97d9a8cea1844b2f805821e32061e3f9,False
+random_forest,tuned,0.8263,0.8407,0.7735,0.8014,0.9016,0.0242,0.8852,0.8387,0.9286,0.8814,0.9491,2,5,"{""max_depth"": 6, ""max_features"": ""sqrt"", ""min_samples_leaf"": 3, ""n_estimators"": 400}",eea5fad0d4914cafb771ac4085d6b746,False
+xgboost,baseline,0.7684,0.755,0.7474,0.748,0.863,0.0228,0.8525,0.7879,0.9286,0.8525,0.9177,2,7,,92eb11ab66874893bf823e36dbee70c6,False
+xgboost,tuned,0.8304,0.8479,0.7826,0.8073,0.896,0.0176,0.8852,0.8621,0.8929,0.8772,0.9513,3,4,"{""learning_rate"": 0.03, ""max_depth"": 2, ""n_estimators"": 100, ""subsample"": 0.8}",552c35056e354e7fbc07c2d2879cc514,False

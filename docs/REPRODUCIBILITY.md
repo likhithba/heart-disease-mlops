@@ -32,8 +32,9 @@ uvicorn src.api.main:app --port 8000
 Selected: Logistic Regression (`C=1.0`, L2, `class_weight=balanced`). CV ROC-AUC 0.9078 ± 0.0183, CV recall 0.8281.
 Test: accuracy 0.8852, precision 0.8182, recall 0.9643, F1 0.8852, ROC-AUC 0.9589, TN 27 / FP 6 / FN 1 / TP 27.
 
-Different operating systems or BLAS builds can, in principle, change the last decimal of tree-model scores.
-The logistic regression result and the selection should not change.
+Different operating systems or BLAS builds can change the last decimals of tree-model scores. Observed: a Windows run
+(Python 3.11.9) matched the Linux run exactly for all rows except tuned XGBoost CV metrics (CV AUC 0.8960 vs 0.8946;
+same best parameters, identical test metrics). The logistic regression result and the model selection were identical.
 
 ## Inference independent of the notebook
 ```python

@@ -1,8 +1,8 @@
 {
   "model_name": "logistic_regression",
   "model_version": "1.0.0",
-  "trained_at_utc": "2026-12-20T15:23:36+00:00",
-  "git_commit": "unknown",
+  "trained_at_utc": "2026-12-20T16:46:29+00:00",
+  "git_commit": "132421c",
   "features": [
     "age",
     "trestbps",
@@ -53,9 +53,9 @@
   },
   "n_train": 242,
   "n_test": 61,
-  "python_version": "3.11.18",
+  "python_version": "3.11.9",
   "sklearn_version": "1.9.1",
-  "mlflow_tuning_run_id": "c29b3e94f45f4c8a879128469027a62c",
+  "mlflow_tuning_run_id": "4c645c448c754bad9444cd7676b6646a",
   "selection_rule": "max mean 5-fold CV ROC-AUC; ties within 0.01 broken by higher CV recall",
   "intended_use": "Educational exercise only - not a clinical diagnostic tool."
 }

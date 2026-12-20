@@ -42,10 +42,10 @@ On CV only. Primary: mean ROC-AUC, which is threshold-independent and measures r
 A false negative tells a sick person they're fine, which may delay follow-up. A false positive costs an extra test. In a screening setting the first error is worse, so I favour recall while still reporting precision. The trade-off shows here: the selected model has 6 false positives.
 
 **Q13. What were your results?**
-Tuned LR (C=1, L2, balanced): CV ROC-AUC 0.908, CV recall 0.828. Test: accuracy 0.885, precision 0.818, recall 0.964, F1 0.885, ROC-AUC 0.959, 1 FN and 6 FP out of 61. RF: CV AUC 0.902. XGB: 0.895.
+Tuned LR (C=1, L2, balanced): CV ROC-AUC 0.908, CV recall 0.828. Test: accuracy 0.885, precision 0.818, recall 0.964, F1 0.885, ROC-AUC 0.959, 1 FN and 6 FP out of 61. RF: CV AUC 0.902. XGB: 0.896.
 
 **Q14. Why did a simple logistic regression beat the ensembles?**
-Small data (242 training rows), and informative features that are mostly additive. Ensembles have more variance and gain little without interactions to exploit. All three are within about 0.013 CV AUC, which is small given the fold standard deviation (~0.02), so I wouldn't claim LR is clearly superior. It was preferred on recall and is also simpler and easier to interpret.
+Small data (242 training rows), and informative features that are mostly additive. Ensembles have more variance and gain little without interactions to exploit. All three are within about 0.012 CV AUC, which is small given the fold standard deviation (~0.02), so I wouldn't claim LR is clearly superior. It was preferred on recall and is also simpler and easier to interpret.
 
 **Q15. Why are test scores higher than CV scores?**
 The test set is only 61 patients, so its scores vary a lot depending on which patients land in it. One misclassified positive moves recall by 3.6 points. CV averages over 5 folds and is the more reliable estimate. That's why selection used CV.

@@ -37,9 +37,9 @@ Stratified 80/20 split (242 train / 61 test, seed 42). Model selection used **5-
 |---|---|---|---|---|---|---|---|---|
 | **Logistic Regression** ✅ selected | **0.908** | **0.828** | 0.885 | 0.818 | **0.964** | 0.885 | **0.959** | **1** / 6 |
 | Random Forest | 0.902 | 0.774 | 0.885 | 0.839 | 0.929 | 0.881 | 0.949 | 2 / 5 |
-| XGBoost | 0.895 | 0.783 | 0.885 | 0.862 | 0.893 | 0.877 | 0.951 | 3 / 4 |
+| XGBoost | 0.896 | 0.783 | 0.885 | 0.862 | 0.893 | 0.877 | 0.951 | 3 / 4 |
 
-Selected hyper-parameters: `C=1.0`, L2 penalty, `class_weight="balanced"`. Baselines and the full table are in [`reports/model_comparison.csv`](reports/model_comparison.csv). The run logged 83 MLflow runs: 3 baseline, 3 tuning parents with 76 nested candidates, and 1 final run.
+Selected hyper-parameters: `C=1.0`, L2 penalty, `class_weight="balanced"`. Numbers are from the committed run (Windows, Python 3.11.9). A Linux run gave identical results except tuned XGBoost CV AUC 0.8946 vs 0.8960 (same parameters, same test scores), a normal cross-platform floating-point difference. Baselines and the full table are in [`reports/model_comparison.csv`](reports/model_comparison.csv). The run logged 83 MLflow runs: 3 baseline, 3 tuning parents with 76 nested candidates, and 1 final run.
 
 **Why recall matters here.** A false negative (a patient with disease predicted as healthy) is the costliest error in a screening context, because it can delay follow-up. That's why recall breaks near-ties, and why `class_weight="balanced"` was chosen: it lifted CV recall from 0.774 to 0.828 with no loss of AUC. The flip side is more false positives (6 of 33 healthy test patients were flagged). With only 61 test patients, one misclassification moves recall by about 3.6 points, so cross-validated numbers are the more reliable estimate.
 

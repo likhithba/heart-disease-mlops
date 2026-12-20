@@ -2,7 +2,7 @@
   "source_page": "https://archive.ics.uci.edu/dataset/45/heart+disease",
   "download_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
   "acquisition_method": "manual download from UCI page, imported from heart+disease",
-  "recorded_at_utc": "2026-12-20T15:16:12+00:00",
+  "recorded_at_utc": "2026-12-20T16:40:59+00:00",
   "zip_sha256": null,
   "cleveland_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
   "cleveland_bytes": 18461,
