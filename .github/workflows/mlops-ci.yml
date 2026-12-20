@@ -1,0 +1,169 @@
+name: mlops-ci
+
+# Runs on every push / PR to main, and manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ------------------------------------------------------------------ 1
+  lint-and-test:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-serve.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ruff lint (fails the build on any violation)
+        run: ruff check src tests --output-format=github
+
+      - name: Ruff format check
+        run: ruff format --check src tests
+
+      - name: Pytest with coverage
+        run: |
+          mkdir -p test-results
+          pytest -v --junitxml=test-results/junit.xml \
+                 --cov=src --cov-report=term-missing --cov-report=xml:test-results/coverage.xml
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: test-results/
+
+  # ------------------------------------------------------------------ 2
+  model-validation:
+    name: Model pipeline validation
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///ci-mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-serve.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Data acquisition (uses committed raw files; downloads from UCI if absent)
+        run: python -m src.data.download_data
+
+      - name: Validate and clean data
+        run: python -m src.data.preprocessing
+
+      - name: Train models (quick, deterministic grids) with MLflow tracking
+        run: python -m src.models.train --quick
+
+      - name: Quality gate - test ROC-AUC must exceed 0.80
+        run: |
+          python - <<'EOF'
+          import json, sys
+          meta = json.load(open("artifacts/model_metadata.json"))
+          auc = meta["test_metrics"]["roc_auc"]
+          print(f"Selected model: {meta['model_name']}  test ROC-AUC = {auc:.3f}")
+          sys.exit(0 if auc > 0.80 else 1)
+          EOF
+
+      - name: Smoke-test packaged model inference
+        run: |
+          python -m src.models.predict --json '{"age":63,"sex":1,"cp":1,"trestbps":145,"chol":233,"fbs":1,"restecg":2,"thalach":150,"exang":0,"oldpeak":2.3,"slope":3,"ca":0,"thal":6}'
+
+      - name: Upload model and evaluation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-artifacts
+          path: |
+            artifacts/model.joblib
+            artifacts/model_metadata.json
+            reports/model_comparison.csv
+            reports/figures/model_comparison.png
+            reports/figures/roc_curves_tuned.png
+
+  # ------------------------------------------------------------------ 3
+  docker-build:
+    name: Docker build and container smoke test
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t heart-disease-api:ci .
+
+      - name: Start container
+        run: docker run -d --name heart-api -p 8000:8000 heart-disease-api:ci
+
+      - name: Wait for readiness
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/ready; then echo; exit 0; fi
+            sleep 2
+          done
+          docker logs heart-api
+          exit 1
+
+      - name: Exercise API endpoints
+        run: |
+          set -e
+          curl -fsS http://localhost:8000/health | tee health.json; echo
+          curl -fsS -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"age":63,"sex":1,"cp":1,"trestbps":145,"chol":233,"fbs":1,"restecg":2,"thalach":150,"exang":0,"oldpeak":2.3,"slope":3,"ca":0,"thal":6}' \
+            | tee prediction.json; echo
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" -d '{"age":-1}')
+          echo "Invalid input returned HTTP $code"; test "$code" = "422"
+          curl -fsS http://localhost:8000/metrics | grep api_requests_total
+          docker inspect --format '{{.State.Health.Status}}' heart-api || true
+
+      - name: Container logs
+        if: always()
+        run: docker logs heart-api > container.log 2>&1; cat container.log
+
+      - name: Upload smoke-test outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-smoke-test
+          path: |
+            container.log
+            health.json
+            prediction.json

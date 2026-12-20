@@ -1,0 +1,61 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-20T15:23:36+00:00",
+  "git_commit": "unknown",
+  "features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca",
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "thal"
+  ],
+  "target_labels": {
+    "0": "No heart disease",
+    "1": "Heart disease"
+  },
+  "decision_threshold": 0.5,
+  "best_params": {
+    "C": "1.0",
+    "class_weight": "balanced",
+    "l1_ratio": "0.0"
+  },
+  "cv_metrics": {
+    "accuracy_mean": 0.8551870748299318,
+    "accuracy_std": 0.030085221482016866,
+    "precision_mean": 0.860787473396169,
+    "precision_std": 0.07541303764199071,
+    "recall_mean": 0.8280632411067194,
+    "recall_std": 0.05423812140051993,
+    "f1_mean": 0.8404195804195803,
+    "f1_std": 0.029635745500060286,
+    "roc_auc_mean": 0.9078477078477079,
+    "roc_auc_std": 0.018304347423028597
+  },
+  "test_metrics": {
+    "accuracy": 0.8852459016393442,
+    "precision": 0.8181818181818182,
+    "recall": 0.9642857142857143,
+    "f1": 0.8852459016393442,
+    "roc_auc": 0.958874458874459,
+    "true_negatives": 27,
+    "false_positives": 6,
+    "false_negatives": 1,
+    "true_positives": 27
+  },
+  "n_train": 242,
+  "n_test": 61,
+  "python_version": "3.11.18",
+  "sklearn_version": "1.9.1",
+  "mlflow_tuning_run_id": "c29b3e94f45f4c8a879128469027a62c",
+  "selection_rule": "max mean 5-fold CV ROC-AUC; ties within 0.01 broken by higher CV recall",
+  "intended_use": "Educational exercise only - not a clinical diagnostic tool."
+}

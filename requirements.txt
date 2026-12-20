@@ -1,0 +1,25 @@
+# Full development / training environment (Python 3.11).
+# Direct dependencies pinned to the versions verified for this project.
+# For an exact transitive lock see requirements-lock.txt.
+
+# --- serving runtime (also listed in requirements-serve.txt) ---
+-r requirements-serve.txt
+
+# --- data science / training ---
+matplotlib==3.11.2
+seaborn==0.13.2
+xgboost==3.2.0
+mlflow==3.18.2
+requests==2.34.2
+skops==0.16.0  # MLflow 3 sklearn model serialisation
+
+# --- notebook ---
+jupyter==1.1.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+
+# --- testing / quality ---
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+ruff==0.17.8

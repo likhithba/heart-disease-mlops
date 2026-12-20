@@ -1,0 +1,28 @@
+== Sun Dec 20 15:23:49 UTC 2026 clean environment reproducibility test
+Python 3.11.18
+== pip install OK (182 packages)
+== ruff
+All checks passed!
+23 files already formatted
+== pytest
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 1 warning in 3.67s
+== data
+2026-12-20 20:54:25,453 INFO Raw data already present at /tmp/cleanenv/data/raw/processed.cleveland.data - skipping download
+2026-12-20 20:54:25,453 INFO Cleveland data available at /tmp/cleanenv/data/raw/processed.cleveland.data
+2026-12-20 20:54:25,706 INFO Wrote /tmp/cleanenv/data/processed/heart_cleveland_clean.csv: 303 rows, 13 features, positives=139, missing={'ca': 4, 'thal': 2}
+== train --quick (CI mode)
+2026-12-20 20:54:34,993 INFO [tuned]    logistic_regression  cv_auc=0.905 test_auc=0.961 test_recall=0.929 best={'C': 0.1}
+2026-12-20 20:54:40,662 INFO [tuned]    random_forest        cv_auc=0.894 test_auc=0.952 test_recall=0.893 best={'max_depth': 4, 'n_estimators': 50}
+2026-12-20 20:54:44,498 INFO [tuned]    xgboost              cv_auc=0.864 test_auc=0.978 test_recall=0.964 best={'max_depth': 2, 'n_estimators': 50}
+2026-12-20 20:54:47,187 INFO Selected model: logistic_regression
+quality gate test ROC-AUC 0.961 PASS
+== predict CLI
+{
+  "prediction": 0,
+  "prediction_label": "No heart disease",
+  "probability": 0.4367,
+  "confidence": 0.5633
+}
+== DONE OK

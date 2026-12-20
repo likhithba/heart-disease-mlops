@@ -1,0 +1,16 @@
+@page { size: A4; margin: 15mm 15mm 16mm 15mm; @bottom-center { content: counter(page); } }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.2pt; line-height: 1.38; color: #111; max-width: none; margin: 0; }
+h1 { font-size: 19pt; margin: 0 0 4pt; } h2 { font-size: 12.5pt; margin: 12pt 0 4pt; border-bottom: 1px solid #999; padding-bottom: 2pt; page-break-after: avoid; }
+.titlepage { text-align: center; border: 2px solid #234; padding: 14pt 10pt 8pt; margin-bottom: 10pt; }
+.titlepage h1 { font-size: 18pt; } .titlepage h2 { font-size: 13pt; border: none; font-weight: normal; margin-top: 2pt; }
+.titlepage p { margin: 3pt 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 6pt 0; page-break-inside: avoid; }
+th, td { border: 1px solid #aaa; padding: 2.5pt 4pt; text-align: left; } th { background: #e8edf3; }
+img { max-width: 100%; display: block; margin: 4pt auto; page-break-inside: avoid; }
+.figrow p { display: flex; justify-content: center; align-items: flex-start; gap: 8pt; margin: 4pt 0; }
+.figrow img { margin: 0; }
+figure { margin: 4pt 0; page-break-inside: avoid; } figcaption { text-align: center; font-size: 8.5pt; color: #444; }
+blockquote { margin: 5pt 0; padding: 4pt 8pt; background: #fff6d8; border-left: 4px solid #d9a400; font-size: 9pt; }
+blockquote p { margin: 1pt 0; }
+code { font-size: 8.8pt; background: #f2f2f2; padding: 0 2px; }
+ul { margin: 3pt 0; padding-left: 16pt; } li { margin: 1.5pt 0; } p { margin: 4pt 0; text-align: justify; }

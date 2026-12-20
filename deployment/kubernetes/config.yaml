@@ -1,0 +1,18 @@
+# Namespace + non-secret runtime configuration for the API.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: heart-disease
+  labels:
+    app.kubernetes.io/part-of: heart-disease-mlops
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: heart-disease-api-config
+  namespace: heart-disease
+  labels:
+    app.kubernetes.io/name: heart-disease-api
+data:
+  LOG_LEVEL: "INFO"
+  MODEL_PATH: "/app/artifacts/model.joblib"

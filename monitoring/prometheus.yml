@@ -1,0 +1,22 @@
+# Prometheus scrape configuration.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # API running in docker compose (service name "api").
+  - job_name: heart-api-docker
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+        labels:
+          deployment: docker-compose
+
+  # API running in Kubernetes, exposed on the host via NodePort 30080
+  # (Docker Desktop Kubernetes). Shows DOWN if Kubernetes is not running.
+  - job_name: heart-api-k8s
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:30080"]
+        labels:
+          deployment: kubernetes

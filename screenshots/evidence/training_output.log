@@ -1,0 +1,358 @@
+2026/12/20 20:51:49 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/20 20:51:49 INFO mlflow.store.db.utils: Updating database tables
+2026-12-20 20:51:49,902 INFO Created MLflow experiment heart-disease-classification (1)
+2026-12-20 20:51:49,931 INFO Train 242 rows (pos rate 0.46) | Test 61 rows (pos rate 0.46)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:51:50,376 INFO [baseline] logistic_regression  cv_auc=0.908 test_auc=0.960 test_recall=0.929
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:51:55,653 INFO [tuned]    logistic_regression  cv_auc=0.908 test_auc=0.959 test_recall=0.964 best={'C': 1.0, 'class_weight': 'balanced', 'l1_ratio': 0.0}
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:51:56,943 INFO [baseline] random_forest        cv_auc=0.887 test_auc=0.936 test_recall=0.964
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:53:26,242 INFO [tuned]    random_forest        cv_auc=0.902 test_auc=0.949 test_recall=0.929 best={'max_depth': 6, 'max_features': 'sqrt', 'min_samples_leaf': 3, 'n_estimators': 400}
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:53:26,693 INFO [baseline] xgboost              cv_auc=0.863 test_auc=0.918 test_recall=0.929
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+/home/claude/heart-disease-mlops/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:262: UserWarning: Found unknown categories in columns [3] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(msg, UserWarning)
+2026-12-20 20:53:36,488 INFO [tuned]    xgboost              cv_auc=0.895 test_auc=0.951 test_recall=0.893 best={'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 100, 'subsample': 0.8}
+2026-12-20 20:53:36,693 INFO Saved final model to /home/claude/heart-disease-mlops/artifacts/model.joblib
+Successfully registered model 'heart-disease-classifier'.
+Created version '1' of model 'heart-disease-classifier'.
+2026-12-20 20:53:39,155 INFO Selected model: logistic_regression
+2026-12-20 20:53:39,158 INFO Model comparison:
+              model    stage  cv_accuracy  cv_precision  cv_recall  cv_f1  cv_roc_auc  cv_roc_auc_std  test_accuracy  test_precision  test_recall  test_f1  test_roc_auc  test_false_negatives  test_false_positives  selected
+logistic_regression baseline       0.8429        0.8782     0.7743 0.8188      0.9079          0.0181         0.8689          0.8125       0.9286   0.8667        0.9600                     2                     6     False
+logistic_regression    tuned       0.8552        0.8608     0.8281 0.8404      0.9078          0.0183         0.8852          0.8182       0.9643   0.8852        0.9589                     1                     6      True
+      random_forest baseline       0.8139        0.8168     0.7739 0.7913      0.8871          0.0339         0.8852          0.8182       0.9643   0.8852        0.9356                     1                     6     False
+      random_forest    tuned       0.8263        0.8407     0.7735 0.8014      0.9016          0.0242         0.8852          0.8387       0.9286   0.8814        0.9491                     2                     5     False
+            xgboost baseline       0.7684        0.7550     0.7474 0.7480      0.8630          0.0228         0.8525          0.7879       0.9286   0.8525        0.9177                     2                     7     False
+            xgboost    tuned       0.8344        0.8549     0.7826 0.8110      0.8946          0.0193         0.8852          0.8621       0.8929   0.8772        0.9513                     3                     4     False

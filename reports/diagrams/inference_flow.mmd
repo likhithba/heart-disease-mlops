@@ -1,0 +1,9 @@
+flowchart LR
+    A["Client request<br/>POST /predict (JSON)"] --> B["FastAPI endpoint<br/>+ logging/metrics middleware"]
+    B --> C{"Pydantic validation<br/>13 fields, documented domains,<br/>no extra fields"}
+    C -- invalid --> X["HTTP 422<br/>field-level errors"]
+    C -- valid --> D["Saved preprocessing<br/>(fitted ColumnTransformer)"]
+    D --> E["Trained classifier<br/>(Logistic Regression)"]
+    E --> F["Prediction + probability<br/>threshold 0.5"]
+    F --> G["JSON response<br/>prediction, label, probability,<br/>confidence, model version"]
+    B -. counters, latency .-> M[("Prometheus<br/>/metrics")]

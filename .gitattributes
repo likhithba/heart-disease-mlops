@@ -1,0 +1,7 @@
+# Normalise line endings so Windows checkouts build cleanly in Linux containers/CI.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.joblib binary
+*.pdf binary
+*.zip binary

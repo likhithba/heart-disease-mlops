@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph DATA["Data layer"]
+        direction TB
+        A["UCI Heart Disease<br/>processed.cleveland.data<br/>(download_data.py)"] --> B["Validation and cleaning<br/>'?' to NaN, domain checks,<br/>binary target (preprocessing.py)"]
+    end
+    subgraph TRAIN["Training layer (train.py)"]
+        direction TB
+        B --> C["Feature engineering<br/>ColumnTransformer: impute, scale, one-hot<br/>(build_features.py)"]
+        C --> D["Model training<br/>LogReg, Random Forest, XGBoost<br/>baseline + GridSearchCV, 5-fold CV"]
+        D --> E["Evaluation<br/>accuracy, precision, recall, F1,<br/>ROC-AUC, confusion matrix"]
+        E --> F[("MLflow tracking<br/>sqlite backend + artifact store<br/>model registry")]
+        E --> G["Model packaging<br/>model.joblib (full Pipeline)<br/>+ model_metadata.json"]
+    end
+    subgraph SERVE["Serving layer"]
+        direction TB
+        G --> H["FastAPI service<br/>/predict /health /ready /metrics"]
+        H --> I["Docker image<br/>python:3.11-slim, non-root,<br/>HEALTHCHECK"]
+    end
+    subgraph CICD["CI/CD (GitHub Actions)"]
+        direction TB
+        J["push / PR"] --> K["Ruff lint + Pytest"]
+        K --> L["Model pipeline validation<br/>(quick train + quality gate)"]
+        K --> M["Docker build + smoke test"]
+    end
+    I -.-> M
+    subgraph OPS["Deployment and monitoring"]
+        direction TB
+        I --> N["Kubernetes<br/>Deployment (2 replicas, probes, limits)<br/>+ NodePort Service :30080"]
+        N --> O["Prometheus<br/>scrapes /metrics every 5 s"]
+        O --> P["Grafana dashboard<br/>volume, status, latency,<br/>error rate, prediction mix"]
+    end

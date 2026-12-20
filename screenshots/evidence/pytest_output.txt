@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/heart-disease-mlops/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/heart-disease-mlops
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.16.0, anyio-4.16.0, cov-7.1.0
+collecting ... collected 36 items
+
+tests/test_api.py::test_health_ok PASSED                                 [  2%]
+tests/test_api.py::test_ready_ok PASSED                                  [  5%]
+tests/test_api.py::test_predict_valid_request PASSED                     [  8%]
+tests/test_api.py::test_predict_rejects_invalid_values[age--5] PASSED    [ 11%]
+tests/test_api.py::test_predict_rejects_invalid_values[cp-7] PASSED      [ 13%]
+tests/test_api.py::test_predict_rejects_invalid_values[thal-4] PASSED    [ 16%]
+tests/test_api.py::test_predict_rejects_invalid_values[chol-5000] PASSED [ 19%]
+tests/test_api.py::test_predict_rejects_invalid_values[sex-male] PASSED  [ 22%]
+tests/test_api.py::test_predict_rejects_invalid_values[oldpeak--1] PASSED [ 25%]
+tests/test_api.py::test_predict_rejects_missing_field PASSED             [ 27%]
+tests/test_api.py::test_predict_rejects_unknown_field PASSED             [ 30%]
+tests/test_api.py::test_predict_rejects_non_json PASSED                  [ 33%]
+tests/test_api.py::test_metrics_endpoint_counts_requests PASSED          [ 36%]
+tests/test_api.py::test_service_without_model_is_live_but_not_ready PASSED [ 38%]
+tests/test_data.py::test_load_raw_assigns_documented_columns PASSED      [ 41%]
+tests/test_data.py::test_question_mark_becomes_nan PASSED                [ 44%]
+tests/test_data.py::test_validate_accepts_schema_conformant_data PASSED  [ 47%]
+tests/test_data.py::test_validate_rejects_out_of_domain_category PASSED  [ 50%]
+tests/test_data.py::test_validate_rejects_wrong_columns PASSED           [ 52%]
+tests/test_data.py::test_clean_binarises_target_and_keeps_missing PASSED [ 55%]
+tests/test_data.py::test_clean_drops_exact_duplicates PASSED             [ 58%]
+tests/test_data.py::test_run_round_trip PASSED                           [ 61%]
+tests/test_model.py::test_random_forest_pipeline_trains_and_beats_chance PASSED [ 63%]
+tests/test_model.py::test_training_is_deterministic PASSED               [ 66%]
+tests/test_model.py::test_compute_metrics_values PASSED                  [ 69%]
+tests/test_model.py::test_select_best_prefers_recall_within_auc_tolerance PASSED [ 72%]
+tests/test_model.py::test_saved_model_round_trip PASSED                  [ 75%]
+tests/test_model.py::test_load_model_missing_file_raises PASSED          [ 77%]
+tests/test_model.py::test_predict_output_structure PASSED                [ 80%]
+tests/test_model.py::test_predict_batch_and_missing_feature PASSED       [ 83%]
+tests/test_model.py::test_refit_rule_breaks_auc_ties_with_recall PASSED  [ 86%]
+tests/test_preprocessing.py::test_output_has_no_missing_values PASSED    [ 88%]
+tests/test_preprocessing.py::test_numeric_features_are_standardised PASSED [ 91%]
+tests/test_preprocessing.py::test_categorical_features_are_one_hot_encoded PASSED [ 94%]
+tests/test_preprocessing.py::test_imputer_statistics_come_from_training_data_only PASSED [ 97%]
+tests/test_preprocessing.py::test_unseen_category_does_not_crash PASSED  [100%]
+
+=============================== warnings summary ===============================
+tests/test_preprocessing.py::test_unseen_category_does_not_crash
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 36 passed, 1 warning in 2.06s =========================
