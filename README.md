@@ -211,7 +211,9 @@ Tests use synthetic data that follows the UCI schema, so they need neither the n
 | **model-validation** (needs lint-and-test) | data step → preprocessing → `train --quick` with MLflow → **quality gate: test ROC-AUC > 0.80** → inference smoke test → upload `model-artifacts` |
 | **docker-build** (needs lint-and-test) | `docker build` → run container → wait for `/ready` → `/health`, valid `/predict`, invalid → 422, `/metrics` → upload logs |
 
-Any lint violation, failing test, failed quality gate, or failing container check fails the workflow. Status: **pending first run on GitHub** (see `docs/GITHUB_GUIDE.md`).
+Any lint violation, failing test, failed quality gate, or failing container check fails the workflow.
+
+**Status: ✅ passing.** Run #1 (commit `fdb3a97`, 20 Dec 2026): all 3 jobs green in 2m 28s, 3 artifacts uploaded ([`screenshots/16_github_actions_success.png`](screenshots/16_github_actions_success.png)).
 
 ---
 
@@ -224,7 +226,7 @@ docker ps                                  # STATUS should show (healthy) after 
 curl http://localhost:8000/health
 ```
 
-The image uses a multi-stage build on `python:3.11-slim`, installs only `requirements-serve.txt`, runs as non-root UID 10001, ships the trained model, and has a `HEALTHCHECK` on `/ready`. It runs one uvicorn worker per container, because the Prometheus counters live in process memory; scale out with replicas instead. Status: **pending verification on your machine** (this build environment cannot pull Docker Hub images).
+The image uses a multi-stage build on `python:3.11-slim`, installs only `requirements-serve.txt`, runs as non-root UID 10001, ships the trained model, and has a `HEALTHCHECK` on `/ready`. It runs one uvicorn worker per container, because the Prometheus counters live in process memory; scale out with replicas instead. Status: **image build, container start, readiness, a valid prediction, 422 handling and `/metrics` were verified by the CI `docker-build` job** (run #1). A local run on Docker Desktop is still pending.
 
 ---
 

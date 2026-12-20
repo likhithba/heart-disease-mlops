@@ -19,9 +19,9 @@
 | /health, /predict, /metrics working | ✅ | Same evidence |
 | Unit tests passing | ✅ | 36 passed (`screenshots/evidence/pytest_output.txt`) |
 | Linting passing | ✅ | `ruff check` + `ruff format --check` clean |
-| GitHub Actions workflow implemented | ✅ implemented · ⏳ first run | `.github/workflows/mlops-ci.yml`. Push per `docs/GITHUB_GUIDE.md` |
-| Docker image built | 🟡 | Dockerfile written; build env cannot pull Docker Hub. Build on your PC (runbook Part C) |
-| Docker container tested | 🟡 | Runbook Part C + CI docker-build job |
+| GitHub Actions workflow implemented | ✅ | Run #1 passed: 3/3 jobs green, 2m 28s (`screenshots/16_github_actions_success.png`) |
+| Docker image built | ✅ (CI) · 🟡 local | Built in CI `docker-build` job; local Docker Desktop build pending (runbook Part C) |
+| Docker container tested | ✅ (CI) · 🟡 local | CI smoke test: /ready, /health, valid /predict, invalid → 422, /metrics all passed |
 | Kubernetes manifests implemented | ✅ | `deployment/kubernetes/` (YAML parsed and checked) |
 | Kubernetes deployment verified | 🟡 | Blocker: no cluster in the build env. Runbook Part D on Docker Desktop |
 | Prometheus metrics collected | ✅ endpoint · 🟡 Prometheus server | `/metrics` verified locally; Prometheus via compose on your PC (Part E) |

@@ -118,13 +118,15 @@ The selected *fitted Pipeline* (preprocessing + classifier) is saved with joblib
 
 A lint violation, failing test, failed quality gate or failed container check fails the workflow. CI training uses small deterministic grids so it stays fast; the full search is tracked offline in MLflow.
 
-> **[Screenshot pending: successful GitHub Actions run with three green jobs (`screenshots/16_github_actions_success.png`)]**
+The first run on GitHub (run #1, commit `fdb3a97`) passed all three jobs in 2 min 28 s and uploaded 3 artifacts:
+
+![GitHub Actions run #1: all jobs successful](../screenshots/16_github_actions_success.png){width=88%}
 
 ## 10. Docker containerisation
 
-The `Dockerfile` uses a two-stage build on `python:3.11-slim`. The builder creates a virtualenv with only `requirements-serve.txt`, and the runtime stage copies it in with `src/` and the model artifact. The container runs as non-root UID 10001, exposes port 8000, defines a `HEALTHCHECK` that calls `/ready`, and starts a single uvicorn worker. Prometheus counters are per process, so scaling happens through replicas. `.dockerignore` keeps data, notebooks, tests, MLflow stores and secrets out of the build context. `docker-compose.yml` runs the API together with Prometheus and Grafana. The service itself was verified end to end with uvicorn: `/health` returned `{"status":"ok","model_loaded":true,...}`, a valid request returned `prediction 1, probability 0.9977`, and an invalid one returned HTTP 422 with field-level messages.
+The `Dockerfile` uses a two-stage build on `python:3.11-slim`. The builder creates a virtualenv with only `requirements-serve.txt`, and the runtime stage copies it in with `src/` and the model artifact. The container runs as non-root UID 10001, exposes port 8000, defines a `HEALTHCHECK` that calls `/ready`, and starts a single uvicorn worker. Prometheus counters are per process, so scaling happens through replicas. `.dockerignore` keeps data, notebooks, tests, MLflow stores and secrets out of the build context. `docker-compose.yml` runs the API together with Prometheus and Grafana. The image build and container behaviour are verified automatically by the CI `docker-build` job, which passed in run #1 (readiness, health, a valid prediction, HTTP 422 on invalid input, and metrics). The service itself was verified end to end with uvicorn: `/health` returned `{"status":"ok","model_loaded":true,...}`, a valid request returned `prediction 1, probability 0.9977`, and an invalid one returned HTTP 422 with field-level messages.
 
-> **[Screenshots pending: `docker build`, `docker ps` showing (healthy), Swagger UI, prediction request (`screenshots/08`–`11`)]**
+> **[Screenshots pending: local `docker build`, `docker ps` showing (healthy), Swagger UI, prediction request (`screenshots/08`–`11`)]**
 
 ## 11. Kubernetes deployment
 
@@ -150,7 +152,7 @@ The system meets the functional goals. Data acquisition is reproducible and chec
 
 ## 15. Limitations
 
-This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Docker, Kubernetes, Grafana and GitHub Actions verification depends on the student's local environment; screenshots are pending where marked.
+This work has six main limitations. (1) A small sample: 242 training and 61 test rows give wide uncertainty, so a different split could reorder the models. (2) Single-centre 1988 data, 68% male, so generalisation to other populations is unknown and no fairness audit was done. (3) A fixed 0.5 threshold with no probability calibration; a real tool would tune both against an agreed false-negative cost. (4) No external or clinical validation; the model must not be used for medical decisions. (5) Monitoring covers service health and prediction mix, not live accuracy. (6) Kubernetes and Grafana verification, and the local Docker Desktop run, depend on the student's local environment; screenshots are pending where marked.
 
 ## 16. Conclusion
 

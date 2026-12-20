@@ -12,7 +12,7 @@ Screenshots must come from real runs on your machine (see `docs/WINDOWS_RUNBOOK.
 | 5 | MLflow experiment dashboard | `05_mlflow_experiments.png` | ⏳ pending, run `mlflow ui` after training |
 | 6 | MLflow model artifacts | `06_mlflow_model_artifacts.png` | ⏳ pending |
 | 7 | Pytest results | `07_pytest_results.png` | ⏳ pending (log: `evidence/pytest_output.txt`, 36 passed) |
-| 8 | GitHub Actions successful workflow | `16_github_actions_success.png` | ⏳ pending, needs repo push |
+| 8 | GitHub Actions successful workflow | `16_github_actions_success.png`, `16b_github_actions_runs.png` | ✅ captured (run #1, 3/3 green) |
 | 9 | Docker image build | `08_docker_build.png` | ⏳ pending, needs Docker Desktop |
 | 10 | Docker container running (healthy) | `09_docker_container_running.png` | ⏳ pending |
 | 11 | FastAPI Swagger UI | `10_fastapi_swagger.png` | ⏳ pending |
