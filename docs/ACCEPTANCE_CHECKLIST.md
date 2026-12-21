@@ -23,7 +23,8 @@
 | Docker image built | ✅ | CI `docker-build` job + local Docker Desktop build (`screenshots/08`) |
 | Docker container tested | ✅ | CI smoke test + local: Swagger 200, smoke test (valid + 422), metrics, JSON logs (`screenshots/09`–`11c`) |
 | Kubernetes manifests implemented | ✅ | `deployment/kubernetes/` (YAML parsed and checked) |
-| Kubernetes deployment verified | ✅ | Docker Desktop K8s (kubeadm v1.36.1): 2/2 Running, describe, NodePort smoke test (`screenshots/12`–`13a`) |
+| Kubernetes deployment verified | ✅ | Docker Desktop K8s (kubeadm v1.36.1): 2/2 Running, describe, smoke tests via NodePort and **LoadBalancer** (`screenshots/12`–`13c`) |
+| Pipeline fails on errors (production-readiness) | ✅ | Deliberate lint error, run #6 red, downstream jobs skipped (`screenshots/16c`) |
 | Prometheus metrics collected | ✅ | Compose stack: PromQL rate by status code under load (`screenshots/14`) |
 | Grafana dashboard verified | ✅ | Provisioned dashboard with live data (`screenshots/15`) |
 | Architecture diagrams | ✅ | `reports/diagrams/*.mmd` + PNG |

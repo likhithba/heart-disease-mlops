@@ -184,6 +184,8 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" \
  "disclaimer":"Educational model trained on the UCI Cleveland dataset; not a medical diagnosis."}
 ```
 
+**Response fields.** `prediction` is the predicted class (threshold 0.5). `probability` is the model's estimated positive-class probability (heart disease). `confidence` is the estimated probability of the predicted class, max(p, 1 − p). Probability calibration was not performed, so neither value should be interpreted as a clinically validated confidence score.
+
 Invalid input (for example `age=-5, cp=9`) returns **HTTP 422** with field-level messages. Unexpected server errors return a generic `{"detail": "Internal server error"}` with no stack trace. Each request is logged as one JSON line (timestamp, request id, endpoint, status, duration, prediction success). Request bodies, and therefore patient values, are never logged.
 
 ---
@@ -213,7 +215,7 @@ Tests use synthetic data that follows the UCI schema, so they need neither the n
 
 Any lint violation, failing test, failed quality gate, or failing container check fails the workflow.
 
-**Status: ✅ passing.** Run #1 (commit `fdb3a97`, 20 Dec 2026): all 3 jobs green in 2m 28s, 3 artifacts uploaded ([`screenshots/16_github_actions_success.png`](screenshots/16_github_actions_success.png)).
+**Status: ✅ passing.** Run #1 (commit `fdb3a97`, 20 Dec 2026): all 3 jobs green in 2m 28s, 3 artifacts uploaded ([`screenshots/16_github_actions_success.png`](screenshots/16_github_actions_success.png)). Failure behaviour was also demonstrated: a deliberate lint error on a throwaway branch made run #6 fail at the lint step and skip the downstream jobs ([`screenshots/16c_github_actions_failure.png`](screenshots/16c_github_actions_failure.png)).
 
 ---
 
@@ -244,7 +246,7 @@ curl http://localhost:8080/health           # LoadBalancer (Docker Desktop maps 
 # Minikube: run `minikube tunnel` in another terminal and use the EXTERNAL-IP shown by `kubectl get svc`
 ```
 
-The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a **LoadBalancer** Service on port 8080 (Docker Desktop assigns `EXTERNAL-IP: localhost`; the allocated NodePort is pinned to 30080 for Prometheus). Status: ✅ **verified on Docker Desktop Kubernetes** (kubeadm, v1.36.1, single node): rollout complete, 2/2 replicas Running, probes and limits as specified, smoke test via `localhost:30080` (valid prediction + HTTP 422). Evidence: `screenshots/12`–`13a`.
+The manifests define: a `heart-disease` namespace; a ConfigMap; a Deployment with 2 replicas, a zero-downtime RollingUpdate, requests of 100m/256Mi and limits of 500m/512Mi, startup/readiness probes on `/ready` and a liveness probe on `/health`, plus a non-root, read-only root filesystem with all capabilities dropped; and a **LoadBalancer** Service on port 8080 (Docker Desktop assigns `EXTERNAL-IP: localhost`; the allocated NodePort is pinned to 30080 for Prometheus). Status: ✅ **verified on Docker Desktop Kubernetes** (kubeadm, v1.36.1, single node): rollout complete, 2/2 replicas Running, probes and limits as specified, smoke tests via NodePort `localhost:30080` and via the LoadBalancer `localhost:8080` (valid prediction + HTTP 422). Evidence: `screenshots/12`–`13c`.
 
 ---
 

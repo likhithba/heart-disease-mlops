@@ -124,9 +124,14 @@ The selected *fitted Pipeline* (preprocessing + classifier) is saved with joblib
 
 A lint violation, failing test, failed quality gate or failed container check fails the workflow. CI training uses small deterministic grids so it stays fast; the full search is tracked offline in MLflow.
 
-The first run on GitHub (run #1, commit `fdb3a97`) passed all three jobs in 2 min 28 s and uploaded 3 artifacts:
+The first run on GitHub (run #1, commit `fdb3a97`) passed all three jobs in 2 min 28 s and uploaded 3 artifacts. To prove the pipeline fails on code errors, a deliberate lint violation was pushed to a throwaway branch: run #6 failed at *Lint and unit tests*, and both downstream jobs were skipped.
 
-![GitHub Actions run #1: all jobs successful](../screenshots/16_github_actions_success.png){width=62%}
+<div class="figrow">
+
+![Run #1: all jobs successful](../screenshots/16_github_actions_success.png){width=49%}
+![Run #6: deliberate lint error fails the pipeline](../screenshots/16c_github_actions_failure.png){width=49%}
+
+</div>
 
 ## 10. Docker containerisation
 
@@ -145,7 +150,9 @@ The image was also built and run locally on Docker Desktop (Windows). The smoke 
 
 Manifests in `deployment/kubernetes/`: `config.yaml` (namespace `heart-disease` + ConfigMap with `LOG_LEVEL`, `MODEL_PATH`), `deployment.yaml` and `service.yaml`. The Deployment runs **2 replicas** with a zero-downtime RollingUpdate (maxUnavailable 0, maxSurge 1), resource requests of 100m CPU / 256 Mi and limits of 500m / 512 Mi. It has a **startup probe** and **readiness probe** on `/ready` (so traffic arrives only once the model is loaded) and a **liveness probe** on `/health`, plus a hardened security context (non-root, read-only root filesystem, all capabilities dropped, RuntimeDefault seccomp). The **Service is `type: LoadBalancer`** on port 8080, as the assignment requires. Docker Desktop emulates the load balancer and reports `EXTERNAL-IP: localhost`, so the API is at `http://localhost:8080`. On Minikube, `minikube tunnel` plays the same role, and a cloud cluster would provision a real external load balancer. The NodePort that Kubernetes allocates underneath is pinned to 30080 so Prometheus can scrape the cluster. Deploy with `kubectl apply -f deployment/kubernetes/`, then verify with `rollout status`, `get deploy,pods,svc` and a prediction through the load balancer.
 
-**Verified deployment** on Docker Desktop Kubernetes (kubeadm, v1.36.1, one node). The rollout completed with 2/2 replicas Running. `kubectl describe` confirms the replicas, the RollingUpdate strategy (0 max unavailable, 1 max surge), the limits and requests, and all three probes. A smoke test through the NodePort (`localhost:30080`) returned a prediction and an HTTP 422 for invalid input, served by the cluster. Pod logs show the kubelet's readiness and liveness probes hitting `/ready` and `/health` (screenshots `12`–`13a`).
+**Verified deployment** on Docker Desktop Kubernetes (kubeadm, v1.36.1, one node). The rollout completed with 2/2 replicas Running. `kubectl describe` confirms the replicas, the RollingUpdate strategy (0 max unavailable, 1 max surge), the limits and requests, and all three probes. Smoke tests through the NodePort (`localhost:30080`) and then through the **LoadBalancer** (`EXTERNAL-IP localhost`, `http://localhost:8080`) both returned a prediction and an HTTP 422 for invalid input. The pod metrics confirmed the cluster served them, showing the kubelet's probe calls to `/ready` and `/health` (screenshots `12`–`13c`, log `evidence/k8s_loadbalancer_smoke_test.txt`).
+
+![LoadBalancer service: EXTERNAL-IP localhost, 8080:30080](../screenshots/13c_kubernetes_loadbalancer_svc.png){width=66%}
 
 ![kubectl get deploy,pods,svc: 2/2 replicas running, NodePort 30080](../screenshots/12_kubernetes_deployment.png){width=78%}
 

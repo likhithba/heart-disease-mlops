@@ -1,0 +1,34 @@
+PS> .\scripts\smoke_test.ps1 -BaseUrl http://localhost:8080
+
+== GET http://localhost:8080/health
+{
+    "status":  "ok",
+    "model_loaded":  true,
+    "model_name":  "logistic_regression",
+    "model_version":  "1.0.0"
+}
+
+== POST http://localhost:8080/predict (valid)
+{
+    "prediction":  0,
+    "prediction_label":  "No heart disease",
+    "probability":  0.2236,
+    "confidence":  0.7764,
+    "model_name":  "logistic_regression",
+    "model_version":  "1.0.0",
+    "disclaimer":  "Educational model trained on the UCI Cleveland dataset; not a medical diagnosis."
+}
+
+== POST http://localhost:8080/predict (invalid: age=-5, cp=9)
+HTTP 422 (expected 422)
+{"detail":[{"type":"greater_than_equal","loc":["body","age"],"msg":"Input should be greater than or equal to 1","input":-5,"ctx":{"ge":1}},{"type":"literal_error","loc":["body","cp"],"msg":"Input should be 1, 2, 3 or 4","input":9,"ctx":{"expected":"1, 2, 3 or 4"}},{"type":"missing","loc":["body","trestbps"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","chol"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","fbs"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","restecg"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","thalach"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","exang"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","oldpeak"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","slope"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","ca"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}},{"type":"missing","loc":["body","thal"],"msg":"Field required","input":{"age":-5,"sex":1,"cp":9}}]}
+
+== GET http://localhost:8080/metrics (excerpt)
+
+api_requests_total{endpoint="/ready",method="GET",status_code="200"} 85.0
+api_requests_total{endpoint="/health",method="GET",status_code="200"} 43.0
+api_requests_total{endpoint="/predict",method="POST",status_code="200"} 1.0
+api_requests_total{endpoint="/predict",method="POST",status_code="422"} 1.0
+model_predictions_total{outcome="success"} 1.0
+model_predictions_total{outcome="failure"} 1.0
+
